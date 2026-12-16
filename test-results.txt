@@ -1,0 +1,45 @@
+test_110_concurrent_users (test_chat.ChatTests.test_110_concurrent_users) ... 
+Load check: 110 registered sockets, 109 broadcast deliveries, 110 private deliveries, exit ACK verified.
+ok
+test_abrupt_disconnect (test_chat.ChatTests.test_abrupt_disconnect) ... ok
+test_ascii_stream_framing (test_chat.ChatTests.test_ascii_stream_framing) ... ok
+test_broadcast_and_join (test_chat.ChatTests.test_broadcast_and_join) ... ok
+test_exit_and_reuse (test_chat.ChatTests.test_exit_and_reuse) ... ok
+test_private_and_errors (test_chat.ChatTests.test_private_and_errors) ... ok
+test_registration_and_validation (test_chat.ChatTests.test_registration_and_validation) ... ok
+test_split_utf8_character (test_chat.ChatTests.test_split_utf8_character) ... ERROR
+test_unregistered_commands (test_chat.ChatTests.test_unregistered_commands) ... ok
+
+======================================================================
+ERROR: test_split_utf8_character (test_chat.ChatTests.test_split_utf8_character)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/tcp_review/CS4390-Project-EstrellaAvila/tests/test_chat.py", line 121, in test_split_utf8_character
+    b.expect('MSG alice café')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/tcp_review/CS4390-Project-EstrellaAvila/tests/test_chat.py", line 24, in expect
+    line = self.read()
+  File "/mnt/data/tcp_review/CS4390-Project-EstrellaAvila/tests/test_chat.py", line 20, in read
+    return self.reader.readline().decode().rstrip('\n')
+           ~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+
+----------------------------------------------------------------------
+Ran 9 tests in 8.552s
+
+FAILED (errors=1)
+
+Separate interactive client smoke test: PASS (registration and quit acknowledgement)
+Enter server hostname: Enter server port: Successfully connected to the server!
+Enter username: Registration successful!
+Number of users: 1
+Users: smokeuser
+Enter message (or quit): Waiting for server acknowledgment...
+
+Server: ACK 0
+Exit acknowledged by server.
+Server disconnected.
+
