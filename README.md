@@ -2,8 +2,6 @@
 
 A multithreaded, command-line chat application built with Python and TCP sockets. The server manages concurrent client connections and supports public and private messaging through a custom text-based protocol.
 
-Originally developed for CS 4390 (Computer Networks) at The University of Texas at Dallas.
-
 ## Features
 
 - Concurrent client connections using Python threads
@@ -112,4 +110,4 @@ The baseline includes one failing UTF-8 regression test. See `TESTING.md` and `t
 
 ## Author
 
-Estrella Avila — Computer Science student at UT Dallas.
+Estrella Avila
